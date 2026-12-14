@@ -20,7 +20,9 @@ img,svg{display:block;max-width:100%;height:auto}
 .topo{position:sticky;top:0;z-index:20;background:#0a1a33f2;color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
 .topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .marca{display:flex;align-items:center;gap:12px;font:600 22px var(--serifa);letter-spacing:.01em;text-decoration:none}
-.marca img{width:40px;height:40px}
+.marca-selo{position:relative;flex:none;display:grid;place-items:center;width:50px;height:50px}
+.marca-selo img{width:32px;height:32px}
+.marca-selo .anel circle{stroke-width:2.2;stroke-dasharray:6 10;opacity:.7}
 .topo nav{display:flex;align-items:center;gap:26px;font-size:15.5px}
 .topo nav a{text-decoration:none;white-space:nowrap}
 .topo nav a:not(.bt){color:#d5dbe5}
@@ -154,9 +156,9 @@ footer a:hover{color:#fff}
 @media (max-width:900px){
   section{padding:72px 0}
   .so-grande{display:none}
-  .abre{padding:56px 0 72px}
+  .abre{padding:48px 0 72px}
   .abre-in,.como-in,.insta-in{grid-template-columns:minmax(0,1fr);gap:44px}
-  .selo{width:min(52%,240px);margin:0 auto}
+  .selo{display:none}
   .ferramentas{grid-template-columns:minmax(0,1fr)}
   .insta-in>:first-child{max-width:460px}
 }

@@ -5,6 +5,13 @@ e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.5.1] - 2026-12-14
+
+### Alterado
+- Topo: símbolo da RC2 com o anel girando (fixo ao rolar).
+- Celular: o logo grande da abertura sai; a página começa pelo título.
+- CSS com `?v=1.5.1` (o Nginx guarda CSS por 7 dias).
+
 ## [1.5.0] - 2026-12-14
 
 ### Adicionado
