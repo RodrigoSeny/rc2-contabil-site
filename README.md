@@ -1,7 +1,7 @@
 # RC2 Contábil — site público
 
 Site público da RC2 Contábil em **https://contabil.rc2sistemas.cloud**.
-Hoje contém a **Calculadora do Simples Nacional** (`/calculadora-simples/`),
+Tem a página inicial (`/`) e a **Calculadora do Simples Nacional** (`/calculadora-simples/`),
 com versão simples e completa, e o **Comparativo de regimes na Reforma
 Tributária** (`/calculadora-simples/comparar.html`: Simples, Simples com
 IBS/CBS por fora, Lucro Presumido e Lucro Real, de 2027 a 2033).
@@ -15,6 +15,8 @@ reiniciar, o site continua no ar.
 
 ```
 public/                         ← raiz servida pelo Nginx (só isto fica exposto)
+├── index.html                  ← página inicial da RC2 Contábil
+├── assets/                     ← CSS, JS e imagens da página inicial
 ├── favicon.ico
 ├── robots.txt
 └── calculadora-simples/

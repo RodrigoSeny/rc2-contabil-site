@@ -1,0 +1,180 @@
+/* RC2 Contábil — página inicial. Azul-marinho e prata, no padrão da página do RC2Pet. */
+:root{--noite:#0a1a33;--azul:#0f2b52;--azul-2:#1d4479;--prata:#c3cbd7;--prata-clara:#eef1f5;--prata-esc:#7f8ba0;
+  --nevoa:#f3f5f9;--borda:#dde3ec;--txt:#13203a;--txt2:#4e5a70;
+  --brilho:linear-gradient(135deg,#f6f8fa 0%,#bfc8d4 42%,#eef1f5 58%,#a3aebd 100%);
+  --fonte:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serifa:'Palatino Linotype','Book Antiqua',Palatino,Georgia,'Noto Serif',serif;
+  --sai:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--txt);font:17px/1.6 var(--fonte);overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%;height:auto}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.estreito{max-width:800px}
+:focus-visible{outline:3px solid #7fa8e8;outline-offset:3px}
+.pular{position:absolute;left:-9999px}
+.pular:focus{left:12px;top:12px;z-index:40;background:#fff;padding:10px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:#0a1a33f2;color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marca{display:flex;align-items:center;gap:12px;font:600 22px var(--serifa);letter-spacing:.01em;text-decoration:none}
+.marca img{width:40px;height:40px}
+.topo nav{display:flex;align-items:center;gap:26px;font-size:15.5px}
+.topo nav a{text-decoration:none;white-space:nowrap}
+.topo nav a:not(.bt){color:#d5dbe5}
+.topo nav a:not(.bt):hover{color:#fff}
+
+/* botões */
+.bt{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;text-align:center;transition:transform .2s var(--sai),background-color .2s,color .2s,box-shadow .2s}
+.bt:hover{transform:translateY(-2px)}
+.bt:active{transform:none}
+.bt-prata{background:var(--brilho);color:var(--noite);box-shadow:inset 0 1px 0 #fff,0 6px 18px -8px #000a}
+.bt-prata:hover{box-shadow:inset 0 1px 0 #fff,0 10px 24px -8px #000c}
+.bt-linha{border:1.5px solid #ffffff5c;color:#fff}
+.bt-linha:hover{background:#ffffff14}
+.bt-borda{border:1.5px solid var(--azul);color:var(--azul)}
+.bt-borda:hover{background:var(--azul);color:#fff}
+.bt-peq{padding:10px 20px;font-size:15px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* tipografia */
+h1,h2,h3{margin:0;font-weight:600;line-height:1.12;text-wrap:balance}
+h1,h2{font-family:var(--serifa);letter-spacing:-.015em}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.05}
+h1 em{font-style:italic;background:var(--brilho);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px;letter-spacing:-.005em}
+section{padding:100px 0}
+.cab{max-width:680px;margin-bottom:48px}
+.cab p,.cab-p{margin:16px 0 0;font-size:18px;color:var(--txt2)}
+.sobre{margin:0 0 18px;font-size:13.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--prata-esc)}
+.nota{font-size:15px;color:var(--txt2);margin:18px 0 26px}
+
+/* abertura */
+.abre{position:relative;background:radial-gradient(800px 520px at 78% 45%,#1d4479,transparent 70%),var(--noite);color:#fff;padding:96px 0 112px;overflow:hidden}
+.abre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#c3cbd780,transparent)}
+.abre-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.abre .sobre{color:var(--prata)}
+.lide{font-size:19px;margin:26px 0 34px;color:#d3dae5;max-width:50ch}
+.pontos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:30px 0 0;padding:0;font-size:15px;color:#c6cfdc}
+.pontos li{display:flex;align-items:center;gap:9px}
+.pontos li::before{content:"";width:14px;height:7px;margin-top:-4px;border:solid var(--prata);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.selo{position:relative;width:min(100%,400px);aspect-ratio:1;margin-left:auto;display:grid;place-items:center;animation:entra 1.1s var(--sai) both}
+.selo img{width:62%;filter:drop-shadow(0 18px 30px #0008)}
+.anel{position:absolute;inset:0;width:100%;height:100%;animation:gira 40s linear infinite}
+.anel circle{fill:none;stroke:#c3cbd7;stroke-width:.6;stroke-dasharray:2 5;opacity:.55}
+.selo::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid #c3cbd73d;background:radial-gradient(circle at 35% 30%,#ffffff12,transparent 60%)}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes entra{from{opacity:0;transform:scale(.94)}}
+
+/* serviços */
+.servicos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.serv{position:relative;padding:30px 26px 32px;border:1px solid var(--borda);border-radius:20px;background:#fff;transition:transform .3s var(--sai),box-shadow .3s,border-color .3s}
+.serv::before{content:"";position:absolute;left:26px;right:26px;top:-1px;height:2px;background:var(--brilho);border-radius:2px}
+.serv:hover{transform:translateY(-4px);border-color:var(--prata);box-shadow:0 24px 48px -24px #0a1a3340}
+.serv .num{display:block;font:600 15px var(--serifa);color:var(--prata-esc);letter-spacing:.08em;margin-bottom:22px}
+.serv p{margin:12px 0 0;font-size:16px;color:var(--txt2)}
+
+/* como trabalhamos */
+.escuro{background:var(--noite);color:#fff}
+.escuro .cab-p{color:#c6cfdc}
+.como-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center}
+.passos{list-style:none;margin:36px 0 0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:18px 0;border-top:1px solid #ffffff1f}
+.passos li::before{content:counter(p);grid-row:1/span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #c3cbd770;font:600 17px var(--serifa);color:var(--prata)}
+.passos b{font-size:18px}
+.passos span{color:#b9c3d2}
+.mes{background:linear-gradient(160deg,#16335e,#0e2546);border:1px solid #c3cbd73a;border-radius:24px;padding:30px;box-shadow:0 40px 80px -30px #000c}
+.mes-tit{margin:0 0 18px;font:600 21px var(--serifa)}
+.mes ul{list-style:none;margin:0;padding:0}
+.mes li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff17;color:#dfe5ee}
+.mes i{flex:none;position:relative;width:24px;height:24px;border-radius:50%;background:var(--brilho)}
+.mes i::after{content:"";position:absolute;left:7px;top:6px;width:10px;height:5px;border:solid var(--noite);border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.mes-ok{display:inline-block;margin:22px 0 0;padding:6px 16px;border-radius:999px;background:#ffffff14;color:var(--prata-clara);font-size:15px;font-weight:600}
+/* o estado parado é o final (tudo marcado); com JavaScript, marca um por um ao aparecer */
+.js .mes.ativo li{animation:marca 6s infinite both}
+.js .mes.ativo i{animation:check 6s infinite both}
+.js .mes.ativo .mes-ok{animation:ok 6s infinite both}
+.js .mes.ativo li:nth-child(2),.js .mes.ativo li:nth-child(2) i{animation-delay:.6s}
+.js .mes.ativo li:nth-child(3),.js .mes.ativo li:nth-child(3) i{animation-delay:1.2s}
+.js .mes.ativo li:nth-child(4),.js .mes.ativo li:nth-child(4) i{animation-delay:1.8s}
+@keyframes marca{0%,6%{opacity:.4}14%,92%{opacity:1}100%{opacity:.4}}
+@keyframes check{0%,6%{transform:scale(0)}12%{transform:scale(1.2)}16%,92%{transform:none}100%{transform:scale(0)}}
+@keyframes ok{0%,45%{opacity:0;transform:translateY(8px)}55%,92%{opacity:1;transform:none}100%{opacity:0}}
+
+/* ferramentas */
+.nevoa{background:var(--nevoa)}
+.ferramentas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ferr{display:flex;flex-direction:column;padding:30px 28px;background:#fff;border-radius:20px;text-decoration:none;border:1px solid transparent;transition:transform .3s var(--sai),box-shadow .3s,border-color .3s}
+.ferr p{flex:1;margin:10px 0 22px;font-size:16px;color:var(--txt2)}
+.ferr span{font-weight:600;color:var(--azul-2)}
+.ferr:hover{transform:translateY(-4px);border-color:var(--prata);box-shadow:0 24px 48px -24px #0a1a3340}
+
+/* instagram */
+.insta-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.post{width:100%;border-radius:22px;box-shadow:0 30px 70px -26px #0a1a3370}
+.insta h2{margin-bottom:16px}
+.insta p{color:var(--txt2)}
+.datas{margin:26px 0 0;display:grid;gap:4px}
+.datas div{padding:14px 0;border-top:1px solid var(--borda)}
+.datas dt{font:600 19px var(--serifa);color:var(--azul)}
+.datas dd{margin:2px 0 0;color:var(--txt2)}
+
+/* dúvidas */
+#duvidas h2{margin-bottom:24px}
+details{border-bottom:1px solid var(--borda)}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 36px 20px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;border:solid var(--azul-2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{margin:0 0 22px;color:var(--txt2)}
+details a{color:var(--azul-2)}
+
+/* fecho e rodapé */
+.fecho{background:radial-gradient(700px 420px at 80% 50%,#1d4479,transparent 70%),var(--noite);color:#fff}
+.fecho p{margin:16px 0 30px;color:#d3dae5;font-size:18px}
+footer{background:#06122a;color:#a9b4c5;font-size:14.5px;padding:26px 0 96px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.zap{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#128c4a;color:#fff;box-shadow:0 0 0 3px #fff,0 10px 26px #0007;transition:transform .2s var(--sai)}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:38px;height:38px}
+
+/* entradas (só com JavaScript; sem ele, tudo aparece) */
+.js .surge{opacity:0;transform:translateY(30px);transition:opacity .7s var(--sai),transform .7s var(--sai)}
+.js .surge.ativo{opacity:1;transform:none}
+.servicos .surge:nth-child(2),.ferramentas .surge:nth-child(2){transition-delay:.08s}
+.servicos .surge:nth-child(3),.ferramentas .surge:nth-child(3){transition-delay:.16s}
+.servicos .surge:nth-child(4){transition-delay:.24s}
+
+@media (max-width:1000px){.servicos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  section{padding:72px 0}
+  .so-grande{display:none}
+  .abre{padding:56px 0 72px}
+  .abre-in,.como-in,.insta-in{grid-template-columns:minmax(0,1fr);gap:44px}
+  .selo{width:min(52%,240px);margin:0 auto}
+  .ferramentas{grid-template-columns:minmax(0,1fr)}
+  .insta-in>:first-child{max-width:460px}
+}
+@media (max-width:560px){
+  .marca{font-size:19px}
+  .servicos{grid-template-columns:minmax(0,1fr)}
+  .acoes .bt{width:100%}
+  .mes{padding:24px 20px}
+}
+@media print{.js .surge{opacity:1;transform:none}.zap,.topo{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .surge{opacity:1;transform:none}
+}
+
+/* Instagram fixo, ao lado do WhatsApp */
+.ig{position:fixed;right:calc(max(18px,env(safe-area-inset-right)) + 76px);bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 0 0 3px #fff,0 10px 26px #0007;transition:transform .2s var(--sai)}
+.ig:hover{transform:scale(1.08)}
+.ig svg{width:32px;height:32px}
+@media print{.ig{display:none}}

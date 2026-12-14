@@ -5,6 +5,22 @@ e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.5.0] - 2026-12-14
+
+### Adicionado
+- Página inicial da RC2 Contábil (`/`), no padrão da página do RC2Pet, em azul-marinho
+  e prata: serviços, como trabalhamos (com animação do fechamento do mês), ferramentas
+  gratuitas, destaque do Instagram (notas fiscais em 2027), dúvidas, contato e botão
+  fixo do WhatsApp. Sem dependências externas (atende a CSP atual).
+- Logo prata com fundo transparente (`assets/img/logo-rc2-prata.png` e `simbolo-rc2-prata.png`).
+
+### Alterado
+- Nginx: a raiz deixa de redirecionar para a calculadora; `.jpg` entra no cache de 7 dias.
+  **Na VPS**, o arquivo é gerenciado pelo certbot: apagar à mão a linha
+  `location = / { return 302 /calculadora-simples/; }` e incluir `jpg` na regra de cache.
+- Logo das calculadoras leva à página inicial.
+- Ícone da aba (favicon) com o símbolo da RC2 em azul, na página inicial e nas calculadoras.
+
 ## [1.4.0] - 2026-11-27
 
 ### Adicionado
